@@ -1,0 +1,28 @@
+@page
+@model HorseBooking.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Log ind";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h1>Medarbejderlogin</h1>
+        <form method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.UserName" class="form-control" autocomplete="username" />
+                <label asp-for="Input.UserName">Brugernavn</label>
+                <span asp-validation-for="Input.UserName" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+                <label asp-for="Input.Password">Adgangskode</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Log ind</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

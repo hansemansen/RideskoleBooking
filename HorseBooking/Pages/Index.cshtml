@@ -1,10 +1,62 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Dagskema";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="schedule-page">
+    <header class="schedule-heading">
+        <div>
+            <p class="eyebrow">Rideskolen · ugens alle dage</p>
+            <h1>Dagskema</h1>
+            <p class="heading-note">Se dagens faste ridetider.</p>
+        </div>
+        <a class="admin-link" asp-page="/Admin/Index" aria-label="Åbn administration">Admin <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="date-panel" aria-label="Vælg dato">
+        <a class="date-arrow" asp-page="/Index" asp-route-date="@Model.PreviousDate.ToString("yyyy-MM-dd")" aria-label="Gå til dagen før">←</a>
+        <div class="selected-date">
+            <span class="date-label">Valgt dag</span>
+            <h2>@Model.SelectedDate.ToString("dddd 'den' d. MMMM yyyy", Model.DanishCulture)</h2>
+        </div>
+        <a class="date-arrow" asp-page="/Index" asp-route-date="@Model.NextDate.ToString("yyyy-MM-dd")" aria-label="Gå til dagen efter">→</a>
+    </section>
+
+    <div class="schedule-scroll">
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th scope="col" class="horse-column">Hest</th>
+                    @foreach (var hour in Model.Hours)
+                    {
+                        <th scope="col" class="hour-heading">@hour.ToString("00"):00–@(hour + 1):00</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var horse in Model.Horses)
+                {
+                    <tr>
+                        <th scope="row" class="horse-name">@horse</th>
+                        @foreach (var hour in Model.Hours)
+                        {
+                            var rider = Model.RiderAt(horse, hour);
+                            <td class="@(rider is null ? "empty-slot" : "booked-slot")">
+                                @if (rider is not null)
+                                {
+                                    <span class="rider-name">@rider</span>
+                                }
+                                else
+                                {
+                                    <span class="visually-hidden">Ledig</span>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="schedule-footnote">Timerne starter kl. 15, 16, 17, 18 og 19. Tomme felter er ledige.</p>
+</section>

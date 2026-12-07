@@ -1,0 +1,33 @@
+@page
+@model HorseBooking.Areas.Identity.Pages.Account.SetupAdminModel
+@{
+    ViewData["Title"] = "Opret første administrator";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1>Opret første administrator</h1>
+        <p>Siden virker kun lokalt under udvikling og lukkes, når den første administrator er oprettet.</p>
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.UserName" class="form-control" autocomplete="username" />
+                <label asp-for="Input.UserName">Brugernavn</label>
+                <span asp-validation-for="Input.UserName" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
+                <label asp-for="Input.Password">Adgangskode</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" />
+                <label asp-for="Input.ConfirmPassword">Gentag adgangskode</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Opret administrator</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

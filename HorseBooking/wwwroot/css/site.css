@@ -1,31 +1,55 @@
-html {
-  font-size: 14px;
+:root {
+  color-scheme: light;
+  --ink: #20352f;
+  --muted: #718078;
+  --green: #355f4b;
+  --green-soft: #edf3ee;
+  --line: #e2e9e3;
+  --paper: #fff;
+  --canvas: #8EAB12;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+html { font-size: 16px; min-height: 100%; background: var(--canvas); }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--canvas); font-family: "Segoe UI", sans-serif; }
+.navbar { background: var(--paper) !important; border-color: var(--line) !important; box-shadow: 0 2px 12px #20352f08; }
+.navbar-brand { color: var(--green) !important; font-weight: 700; letter-spacing: .01em; }
+.container { max-width: 1160px; }
+main { padding-top: 40px; padding-bottom: 56px !important; }
+.schedule-page { max-width: 1080px; margin: 0 auto; padding: 26px; border: 1px solid #7d970d; border-radius: 18px; background: #f6f8ed; box-shadow: 0 12px 32px #26330c30; }
+.schedule-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.eyebrow { margin: 0 0 8px; color: var(--green); font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.schedule-heading h1 { margin: 0; font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 650; letter-spacing: -.04em; }
+.heading-note { margin: 8px 0 0; color: var(--muted); }
+.admin-link { display: inline-flex; align-items: center; gap: 12px; padding: 11px 17px; border: 1px solid #d5e0d7; border-radius: 9px; color: var(--green); background: var(--paper); font-weight: 650; text-decoration: none; }
+.admin-link:hover { background: var(--green-soft); color: var(--green); }
+.date-panel { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 18px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.date-arrow { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: var(--green); font-size: 1.4rem; text-decoration: none; }
+.date-arrow:hover { border-color: #b6c8ba; background: var(--green-soft); color: var(--green); }
+.selected-date { flex: 1; text-align: center; }
+.date-label { color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.selected-date h2 { margin: 3px 0 0; font-size: 1.25rem; font-weight: 650; text-transform: capitalize; }
+.schedule-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 8px 28px #20352f08; }
+.schedule-table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; }
+.schedule-table th, .schedule-table td { width: 15%; padding: 9px 15px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+.schedule-table tr > :last-child { border-right: 0; }
+.schedule-table tbody tr:last-child > * { border-bottom: 0; }
+.schedule-table thead th { padding-top: 12px; padding-bottom: 12px; background: #f8faf7; color: var(--ink); font-size: 1.15rem; font-weight: 650; }
+.schedule-table thead th:first-child { border-radius: 12px 0 0 0; }
+.schedule-table thead th:last-child { border-radius: 0 12px 0 0; }
+.schedule-table .horse-column { width: 20%; text-align: left; font-size: 1.5rem; }
+.hour-heading { white-space: nowrap; }
+.schedule-table .horse-name { background: #fcfdfb; text-align: left; font-weight: 650; }
+.schedule-table td { height: 48px; }
+.booked-slot { background: var(--green-soft); }
+.rider-name { display: inline-block; padding: 5px 9px; border-radius: 7px; color: #2e5942; background: #dceade; font-weight: 650; }
+.empty-slot { background: var(--paper); }
+.schedule-footnote { margin: 12px 2px 0; color: var(--muted); font-size: .84rem; }
+.footer { padding: 18px 0; background: #fff; }
+@media (max-width: 600px) {
+  main { padding-top: 28px; }
+  .schedule-page { padding: 16px; }
+  .schedule-heading { align-items: flex-start; }
+  .admin-link { padding: 9px 12px; }
+  .date-panel { padding: 14px; }
+  .selected-date h2 { font-size: 1.04rem; }
 }

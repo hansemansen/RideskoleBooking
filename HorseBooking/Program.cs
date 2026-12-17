@@ -20,6 +20,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddAuthorization();
+builder.Services.AddScoped<FixedBookingService>();
 builder.Services.AddRazorPages();
 
 var app = builder.Build();

@@ -38,7 +38,7 @@
                 @foreach (var horse in Model.Horses)
                 {
                     <tr>
-                        <th scope="row" class="horse-name">@horse</th>
+                        <th scope="row" class="horse-name">@horse.Name</th>
                         @foreach (var hour in Model.Hours)
                         {
                             var rider = Model.RiderAt(horse, hour);
@@ -49,14 +49,26 @@
                                 }
                                 else
                                 {
-                                    <span class="visually-hidden">Ledig</span>
+                                    <span class="empty-slot-label">Ledig</span>
                                 }
                             </td>
                         }
                     </tr>
                 }
+                @if (Model.Horses.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="no-horses">Der er endnu ikke oprettet heste i rideskolen.</td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
-    <p class="schedule-footnote">Timerne starter kl. 15, 16, 17, 18 og 19. Tomme felter er ledige.</p>
+    <p class="schedule-footnote">
+        Timerne starter kl. 15, 16, 17, 18 og 19. Tomme felter er ledige.
+        @if (Model.Horses.Count > 0 && Model.RiderNames.Count == 0)
+        {
+            <span>Der er ingen faste bookinger på denne dato.</span>
+        }
+    </p>
 </section>

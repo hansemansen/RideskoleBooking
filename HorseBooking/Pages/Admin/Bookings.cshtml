@@ -1,0 +1,84 @@
+@page
+@model HorseBooking.Pages.Admin.BookingsModel
+@{
+    ViewData["Title"] = "Faste bookinger";
+}
+
+<section class="schedule-page admin-page">
+    <a asp-page="/Admin/Index" class="back-link">← Til Admin</a>
+    <p class="eyebrow">Administration</p>
+    <h1>Faste bookinger</h1>
+    @if (TempData["StatusMessage"] is string message) { <p class="success-message">@message</p> }
+
+    <form method="post" class="admin-form booking-form">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <label asp-for="Input.HorseId">Hest</label>
+        <select asp-for="Input.HorseId" asp-items="Model.HorseOptions" class="form-select">
+            <option value="">Vælg en hest</option>
+        </select>
+        <span asp-validation-for="Input.HorseId" class="text-danger"></span>
+
+        <label asp-for="Input.RiderId">Rytter</label>
+        <select asp-for="Input.RiderId" asp-items="Model.RiderOptions" class="form-select">
+            <option value="">Vælg en rytter</option>
+        </select>
+        <span asp-validation-for="Input.RiderId" class="text-danger"></span>
+
+        <label asp-for="Input.DayOfWeek">Ugedag</label>
+        <select asp-for="Input.DayOfWeek" asp-items="Model.WeekDayOptions" class="form-select"></select>
+
+        <label asp-for="Input.StartHour">Starttid</label>
+        <select asp-for="Input.StartHour" class="form-select">
+            @foreach (var hour in Model.Hours) { <option value="@hour">@hour:00–@(hour + 1):00</option> }
+        </select>
+        <span asp-validation-for="Input.StartHour" class="text-danger"></span>
+
+        <label asp-for="Input.StartDate">Første dato</label>
+        <input asp-for="Input.StartDate" type="date" class="form-control" />
+        <span asp-validation-for="Input.StartDate" class="text-danger"></span>
+        <button type="submit" class="btn btn-primary">Opret fast booking</button>
+    </form>
+
+    <h2>Registrerede bookinger</h2>
+    @if (Model.Bookings.Count == 0)
+    {
+        <p>Der er endnu ikke oprettet faste bookinger.</p>
+    }
+    else
+    {
+        <div class="admin-list-table"><table class="table booking-list">
+            <thead><tr><th>Hest</th><th>Rytter</th><th>Ugedag</th><th>Tid</th><th>Fra</th><th>Til (eksklusiv)</th><th>Afslut</th></tr></thead>
+            <tbody>
+            @foreach (var booking in Model.Bookings)
+            {
+                <tr>
+                    <td>@booking.Horse.Name</td>
+                    <td>@booking.Rider.Name</td>
+                    <td>@Model.WeekDayName(booking.DayOfWeek)</td>
+                    <td>@booking.StartHour:00–@(booking.StartHour + 1):00</td>
+                    <td>@booking.StartDate.ToString("dd-MM-yyyy")</td>
+                    <td>@(booking.EndDate?.ToString("dd-MM-yyyy") ?? "Ingen slutdato")</td>
+                    <td>
+                    @if (booking.EndDate is null)
+                    {
+                        <form method="post" asp-page-handler="End" class="end-booking-form">
+                            <input type="hidden" name="EndInput.BookingId" value="@booking.Id" />
+                            <input asp-for="EndInput.EndDate" type="date" class="form-control" required aria-label="Første dato, hvor bookingen ikke gælder" />
+                            <button type="submit" class="btn btn-outline-secondary">Afslut</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>Afsluttet</span>
+                    }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table></div>
+        @if (ModelState.ErrorCount > 0)
+        {
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        }
+    }
+</section>

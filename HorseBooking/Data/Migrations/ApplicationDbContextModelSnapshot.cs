@@ -17,6 +17,90 @@ namespace HorseBooking.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
+            modelBuilder.Entity("HorseBooking.Data.FixedBooking", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("HorseId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("RiderId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("StartHour")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HorseId");
+
+                    b.HasIndex("RiderId");
+
+                    b.HasIndex("DayOfWeek", "StartHour", "HorseId");
+
+                    b.HasIndex("DayOfWeek", "StartHour", "RiderId");
+
+                    b.ToTable("FixedBookings", t =>
+                        {
+                            t.HasCheckConstraint("CK_FixedBookings_DateRange", "EndDate IS NULL OR EndDate > StartDate");
+
+                            t.HasCheckConstraint("CK_FixedBookings_DayOfWeek", "DayOfWeek BETWEEN 0 AND 6");
+
+                            t.HasCheckConstraint("CK_FixedBookings_StartHour", "StartHour BETWEEN 15 AND 19");
+                        });
+                });
+
+            modelBuilder.Entity("HorseBooking.Data.Horse", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Horses");
+                });
+
+            modelBuilder.Entity("HorseBooking.Data.Rider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Riders");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -213,6 +297,25 @@ namespace HorseBooking.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("HorseBooking.Data.FixedBooking", b =>
+                {
+                    b.HasOne("HorseBooking.Data.Horse", "Horse")
+                        .WithMany("FixedBookings")
+                        .HasForeignKey("HorseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HorseBooking.Data.Rider", "Rider")
+                        .WithMany("FixedBookings")
+                        .HasForeignKey("RiderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Horse");
+
+                    b.Navigation("Rider");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -262,6 +365,16 @@ namespace HorseBooking.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("HorseBooking.Data.Horse", b =>
+                {
+                    b.Navigation("FixedBookings");
+                });
+
+            modelBuilder.Entity("HorseBooking.Data.Rider", b =>
+                {
+                    b.Navigation("FixedBookings");
                 });
 #pragma warning restore 612, 618
         }

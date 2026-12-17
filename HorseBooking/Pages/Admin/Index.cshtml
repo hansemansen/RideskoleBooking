@@ -7,5 +7,10 @@
 <section class="schedule-page">
     <p class="eyebrow">Rideskolen</p>
     <h1>Admin</h1>
-    <p>Du er logget ind som administrator. Her kommer administration af heste, ryttere og bookinger.</p>
+    <p>Administrér heste, ryttere og faste bookinger.</p>
+    <nav class="admin-sections" aria-label="Administration">
+        <a asp-page="/Admin/Horses">Heste <span>Opret og se heste</span></a>
+        <a asp-page="/Admin/Riders">Ryttere <span>Opret og se ryttere</span></a>
+        <a asp-page="/Admin/Bookings">Faste bookinger <span>Opret og afslut bookinger</span></a>
+    </nav>
 </section>

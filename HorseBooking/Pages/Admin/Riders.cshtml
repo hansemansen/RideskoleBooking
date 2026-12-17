@@ -1,0 +1,34 @@
+@page
+@model HorseBooking.Pages.Admin.RidersModel
+@{
+    ViewData["Title"] = "Ryttere";
+}
+
+<section class="schedule-page admin-page">
+    <a asp-page="/Admin/Index" class="back-link">← Til Admin</a>
+    <p class="eyebrow">Administration</p>
+    <h1>Ryttere</h1>
+    @if (TempData["StatusMessage"] is string message) { <p class="success-message">@message</p> }
+    <form method="post" class="admin-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label asp-for="Input.Name">Rytterens navn</label>
+        <input asp-for="Input.Name" class="form-control" maxlength="100" />
+        <span asp-validation-for="Input.Name" class="text-danger"></span>
+        <label asp-for="Input.PhoneNumber">Telefonnummer</label>
+        <input asp-for="Input.PhoneNumber" class="form-control" type="tel" maxlength="64" />
+        <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+        <button type="submit" class="btn btn-primary">Opret rytter</button>
+    </form>
+    <h2>Oprettede ryttere</h2>
+    @if (Model.Riders.Count == 0)
+    {
+        <p>Der er endnu ikke oprettet ryttere.</p>
+    }
+    else
+    {
+        <div class="admin-list-table"><table class="table">
+            <thead><tr><th>Navn</th><th>Telefonnummer</th></tr></thead>
+            <tbody>@foreach (var rider in Model.Riders) { <tr><td>@rider.Name</td><td>@rider.PhoneNumber</td></tr> }</tbody>
+        </table></div>
+    }
+</section>

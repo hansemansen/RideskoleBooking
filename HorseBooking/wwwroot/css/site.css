@@ -43,7 +43,29 @@ main { padding-top: 40px; padding-bottom: 56px !important; }
 .booked-slot { background: var(--green-soft); }
 .rider-name { display: inline-block; padding: 5px 9px; border-radius: 7px; color: #2e5942; background: #dceade; font-weight: 650; }
 .empty-slot { background: var(--paper); }
+.empty-slot-label { color: #8a9690; font-size: .82rem; }
+.no-horses { padding: 28px !important; color: var(--muted); text-align: center !important; }
 .schedule-footnote { margin: 12px 2px 0; color: var(--muted); font-size: .84rem; }
+.admin-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 24px; }
+.admin-sections a { display: block; padding: 18px; border: 1px solid var(--line); border-radius: 10px; color: var(--green); background: #fff; font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+.admin-sections a:hover { border-color: #b6c8ba; background: var(--green-soft); }
+.admin-sections span { display: block; margin-top: 5px; color: var(--muted); font-size: .85rem; font-weight: 400; }
+.admin-page h2 { margin: 28px 0 12px; font-size: 1.3rem; }
+.back-link { display: inline-block; margin-bottom: 20px; color: var(--green); text-decoration: none; }
+.admin-form { display: grid; gap: 8px; max-width: 620px; margin: 18px 0 28px; }
+.admin-form .btn { justify-self: start; margin-top: 8px; }
+.inline-form { display: flex; gap: 10px; }
+.inline-form .form-control { max-width: 360px; }
+.admin-list { padding: 0; list-style: none; }
+.admin-list li { padding: 11px 14px; border-bottom: 1px solid var(--line); background: #fff; }
+.admin-list-table { overflow-x: auto; margin: 12px 0 24px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.admin-list-table .table { margin: 0; }
+.admin-list-table th, .admin-list-table td { padding: 11px 13px; }
+.booking-form { max-width: 480px; }
+.booking-list { min-width: 950px; }
+.end-booking-form { display: flex; min-width: 220px; gap: 6px; }
+.end-booking-form input { min-width: 135px; }
+.success-message { margin: 14px 0; padding: 10px 14px; border-radius: 8px; color: #205a37; background: #e3f2e7; }
 .footer { padding: 18px 0; background: #fff; }
 @media (max-width: 600px) {
   main { padding-top: 28px; }

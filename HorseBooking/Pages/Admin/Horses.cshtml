@@ -1,0 +1,32 @@
+@page
+@model HorseBooking.Pages.Admin.HorsesModel
+@{
+    ViewData["Title"] = "Heste";
+}
+
+<section class="schedule-page admin-page">
+    <a asp-page="/Admin/Index" class="back-link">← Til Admin</a>
+    <p class="eyebrow">Administration</p>
+    <h1>Heste</h1>
+    @if (TempData["StatusMessage"] is string message) { <p class="success-message">@message</p> }
+    <form method="post" class="admin-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label asp-for="Input.Name">Hestens navn</label>
+        <div class="inline-form">
+            <input asp-for="Input.Name" class="form-control" maxlength="80" />
+            <button type="submit" class="btn btn-primary">Opret hest</button>
+        </div>
+        <span asp-validation-for="Input.Name" class="text-danger"></span>
+    </form>
+    <h2>Oprettede heste</h2>
+    @if (Model.Horses.Count == 0)
+    {
+        <p>Der er endnu ikke oprettet heste.</p>
+    }
+    else
+    {
+        <ul class="admin-list">
+            @foreach (var horse in Model.Horses) { <li>@horse.Name</li> }
+        </ul>
+    }
+</section>

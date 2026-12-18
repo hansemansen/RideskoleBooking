@@ -9,7 +9,7 @@
         <div>
             <p class="eyebrow">Rideskolen · ugens alle dage</p>
             <h1>Dagskema</h1>
-            <p class="heading-note">Se dagens faste ridetider.</p>
+            <p class="heading-note">@(Model.CanEdit ? "Vælg en tid for at ændre dagens skema." : "Se dagens ridetider.")</p>
         </div>
         <a class="admin-link" asp-page="/Admin/Index" aria-label="Åbn administration">Admin <span aria-hidden="true">↗</span></a>
     </header>
@@ -23,6 +23,10 @@
         <a class="date-arrow" asp-page="/Index" asp-route-date="@Model.NextDate.ToString("yyyy-MM-dd")" aria-label="Gå til dagen efter">→</a>
     </section>
 
+    @if (Model.CanEdit && TempData["BookingError"] is string error)
+    {
+        <div role="alert" class="alert alert-warning">@error</div>
+    }
     <div class="schedule-scroll">
         <table class="schedule-table">
             <thead>
@@ -41,15 +45,22 @@
                         <th scope="row" class="horse-name">@horse.Name</th>
                         @foreach (var hour in Model.Hours)
                         {
-                            var rider = Model.RiderAt(horse, hour);
-                            <td class="@(rider is null ? "empty-slot" : "booked-slot")">
-                                @if (rider is not null)
+                            var slot = Model.SlotAt(horse, hour);
+                            var label = slot.Name ?? "Ledig";
+                            var style = slot.SingleId > 0 ? "single-slot" : slot.Name == null ? "empty-slot" : "booked-slot";
+                            <td class="@style">
+                                <span class="@(slot.Name == null ? "empty-slot-label" : "rider-name")">@label</span>
+                                @if (Model.CanEdit)
                                 {
-                                    <span class="rider-name">@rider</span>
-                                }
-                                else
-                                {
-                                    <span class="empty-slot-label">Ledig</span>
+                                    @if (slot.CancellationId > 0)
+                                    {
+                                        <small class="cancel-note">Afbud</small>
+                                    }
+                                    <button type="button" class="slot-action" aria-haspopup="dialog"
+                                            aria-label="@horse.Name kl. @hour, @label @(slot.CancellationId > 0 ? "med afbud" : "")"
+                                            data-horse="@horse.Id" data-title="@horse.Name · kl. @hour–@(hour + 1)"
+                                            data-hour="@hour" data-fixed="@slot.FixedId" data-original="@slot.Original"
+                                            data-cancel="@slot.CancellationId" data-single="@slot.SingleId" data-name="@slot.SingleName"></button>
                                 }
                             </td>
                         }
@@ -64,11 +75,39 @@
             </tbody>
         </table>
     </div>
-    <p class="schedule-footnote">
-        Timerne starter kl. 15, 16, 17, 18 og 19. Tomme felter er ledige.
-        @if (Model.Horses.Count > 0 && Model.RiderNames.Count == 0)
-        {
-            <span>Der er ingen faste bookinger på denne dato.</span>
-        }
-    </p>
+    <p class="schedule-footnote">Grøn viser en fast tid. Blå viser en enkelttime.</p>
 </section>
+@if (Model.CanEdit)
+{
+    <dialog id="booking" aria-labelledby="slot-title">
+        <form method="post">
+            <input type="hidden" name="date" value="@Model.SelectedDate.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="horseId" />
+            <input type="hidden" name="hour" />
+            <input type="hidden" name="targetId" />
+            <p class="eyebrow">@Model.SelectedDate.ToString("dddd d. MMMM yyyy", Model.DanishCulture)</p>
+            <h2 class="h4" id="slot-title"></h2>
+            <p id="slot-info"></p>
+            <div id="choose-rider">
+                <label for="rider">Rytter til enkelttime</label>
+                <select id="rider" name="riderId" class="form-select mb-3" required>
+                    <option value="">Vælg rytter</option>
+                    @foreach (var rider in Model.Riders)
+                    {
+                        <option value="@rider.Id">@rider.Name</option>
+                    }
+                </select>
+                @if (Model.Riders.Count == 0)
+                {
+                    <p>Opret først en rytter i Admin.</p>
+                }
+                <button class="btn btn-success" name="operation" value="book" disabled="@(Model.Riders.Count == 0)">Book enkelttime</button>
+            </div>
+            <button class="btn btn-outline-danger" name="operation" value="cancel">Registrer afbud</button>
+            <button class="btn btn-outline-danger" name="operation" value="delete">Slet enkelttime</button>
+            <button class="btn btn-outline-success" name="operation" value="restore" formnovalidate>Fortryd afbud</button>
+            <button type="button" class="btn btn-light" id="close-booking">Luk</button>
+        </form>
+    </dialog>
+    <script src="~/js/booking.js" asp-append-version="true"></script>
+}

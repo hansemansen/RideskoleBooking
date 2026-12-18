@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace HorseBooking.Data
@@ -9,9 +9,27 @@ namespace HorseBooking.Data
         public DbSet<Rider> Riders => Set<Rider>();
         public DbSet<FixedBooking> FixedBookings => Set<FixedBooking>();
 
+        public DbSet<Cancellation> Cancellations => Set<Cancellation>();
+        public DbSet<SingleBooking> SingleBookings => Set<SingleBooking>();
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+
+            builder.Entity<Cancellation>(entity =>
+            {
+                entity.HasOne<FixedBooking>().WithMany().HasForeignKey(c => c.FixedBookingId).OnDelete(DeleteBehavior.Restrict);
+                entity.HasIndex(c => new { c.FixedBookingId, c.Date }).IsUnique();
+            });
+
+            builder.Entity<SingleBooking>(entity =>
+            {
+                entity.HasOne<Horse>().WithMany().HasForeignKey(b => b.HorseId).OnDelete(DeleteBehavior.Restrict);
+                entity.HasOne(b => b.Rider).WithMany().HasForeignKey(b => b.RiderId).OnDelete(DeleteBehavior.Restrict);
+                entity.HasIndex(b => new { b.Date, b.StartHour, b.HorseId }).IsUnique();
+                entity.HasIndex(b => new { b.Date, b.StartHour, b.RiderId }).IsUnique();
+                entity.ToTable(t => t.HasCheckConstraint("CK_SingleBookings_StartHour", "StartHour BETWEEN 15 AND 19"));
+            });
 
             builder.Entity<Horse>(entity =>
             {

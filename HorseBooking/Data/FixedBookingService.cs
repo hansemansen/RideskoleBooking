@@ -40,6 +40,17 @@ public sealed class FixedBookingService(ApplicationDbContext db)
                 return BookingOperationResult.Failure(RiderConflictMessage);
             }
 
+            var single = await db.SingleBookings.AsNoTracking()
+                .Where(b => b.StartHour == booking.StartHour && b.Date.DayOfWeek == booking.DayOfWeek
+                    && b.Date >= booking.StartDate && (booking.EndDate == null || b.Date < booking.EndDate)
+                    && (b.HorseId == booking.HorseId || b.RiderId == booking.RiderId))
+                .OrderBy(b => b.Date).FirstOrDefaultAsync(cancellationToken);
+            if (single != null)
+            {
+                var who = single.HorseId == booking.HorseId ? "Hesten" : "Rytteren";
+                return BookingOperationResult.Failure($"{who} har en enkelttime den {single.Date:dd-MM-yyyy} kl. {single.StartHour}.");
+            }
+
             db.FixedBookings.Add(booking);
             await db.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
